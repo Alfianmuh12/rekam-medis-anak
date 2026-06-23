@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --bg: #f4f6f4;
+  --surface: #ffffff;
+  --surface-muted: #eef1ed;
+  --border: #dde3dc;
+
+  /* Brand: spruce teal = clinical trust, coral = human warmth */
+  --brand-50: #eaf3f0;
+  --brand-100: #cfe4dc;
+  --brand-300: #7fb3a3;
+  --brand-500: #2f7d68;
+  --brand-600: #226052;
+  --brand-700: #1a4a3f;
+  --brand-900: #102d26;
+
+  --accent-100: #fde3d2;
+  --accent-300: #f4ad7f;
+  --accent-500: #ea8a4c;
+  --accent-600: #d06e34;
+
+  /* Ink */
+  --ink-900: #16201c;
+  --ink-700: #3a463f;
+  --ink-500: #687269;
+  --ink-300: #9aa39a;
+
+  /* Status */
+  --ok-500: #2f7d68;
+  --warn-500: #d2972a;
+  --danger-500: #c9523f;
+
+  --background: var(--bg);
+  --foreground: var(--ink-900);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-300: var(--brand-300);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
+
+  --color-accent-100: var(--accent-100);
+  --color-accent-300: var(--accent-300);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-ink-300: var(--ink-300);
+
+  --color-ok-500: var(--ok-500);
+  --color-warn-500: var(--warn-500);
+  --color-danger-500: var(--danger-500);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-readout);
+}
+
+body {
+  background: var(--bg);
+  color: var(--foreground);
+}
+
+/* Vitals / readout numerals — the signature "growth-chart monitor" treatment */
+.readout {
+  font-family: var(--font-readout), ui-monospace, monospace;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+}
+
+@media print {
+  aside, header.app-topbar, .no-print {
+    display: none !important;
+  }
+}
+
